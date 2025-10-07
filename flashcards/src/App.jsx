@@ -1,46 +1,8 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-// import './App.css'
-
-// function App() {
-//   const [count, setCount] = useState(0)
-
-//   return (
-//     <>
-//       <div>
-//         <a href="https://vite.dev" target="_blank">
-//           <img src={viteLogo} className="logo" alt="Vite logo" />
-//         </a>
-//         <a href="https://react.dev" target="_blank">
-//           <img src={reactLogo} className="logo react" alt="React logo" />
-//         </a>
-//       </div>
-//       <h1>Vite + React</h1>
-//       <div className="card">
-//         <button onClick={() => setCount((count) => count + 1)}>
-//           count is {count}
-//         </button>
-//         <p>
-//           Edit <code>src/App.jsx</code> and save to test HMR
-//         </p>
-//       </div>
-//       <p className="read-the-docs">
-//         Click on the Vite and React logos to learn more
-//       </p>
-//     </>
-//   )
-// }
-
-// export default App
-
-
-
-import { useState } from 'react';
+import { useState } from "react";
 import './App.css';
 
 const App = () => {
-  // Array of card pairs (question and answer dictionaries)
+  // Array of card pairs
   const cardPairs = [
     {
       question: "Who is Cloe based on?",
@@ -77,7 +39,12 @@ const App = () => {
 
   const handleNextCard = () => {
     setIsFlipped(false); // Reset flip state
-    setCurrentCardIndex(getRandomCardIndex());
+    setCurrentCardIndex(currentCardIndex + 1);
+  };
+
+  const handleBackCard = () => {
+    setIsFlipped(false); // Reset flip state
+    setCurrentCardIndex(currentCardIndex - 1);
   };
 
   const currentCard = cardPairs[currentCardIndex];
@@ -87,6 +54,7 @@ const App = () => {
       <h1>Bratz Girls Quiz!</h1>
       <p>Test your knowledge about the Bratz Girls! Flip card to reveal answer.</p>
       <p>Number of flashcards: {cardPairs.length}</p>
+      <p>currentCardIndex: {currentCardIndex}</p>
 
 
 
@@ -103,10 +71,18 @@ const App = () => {
       </div>
 
       <div className="card-navigation">
-        <button onClick={handleNextCard}>
+        <button onClick={handleNextCard} disabled={currentCardIndex + 1 >= cardPairs.length}>
           Next
         </button>
       </div>
+      <div className="card-navigation">
+        <button onClick={handleBackCard} disabled={currentCardIndex - 1 <= 0}>
+          Back
+        </button>
+      </div>
+    
+
+
 
 
     </div>
