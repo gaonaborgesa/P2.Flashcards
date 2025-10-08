@@ -12,12 +12,17 @@ body {
   background-color: #e373d8;
 }
 
+p {
+  font-size: 18px;
+    font-weight: bold;
+}
+
 .flip-card {
   background-color: transparent;
   margin: 0 auto;
   width: 400px;
   height: 300px;
-  perspective: 1000px;  /* Remove this if you don't want the 3D effect */
+  perspective: 1000px;  /* 3D effect */
   border-radius: 15px;
 }
 
@@ -59,7 +64,6 @@ body {
   backface-visibility: hidden;
 }
 
-/* Style the front side (fallback if image is missing) */
 .flip-card-front {
   background-color: #f1efef;
   color: black;
@@ -69,7 +73,6 @@ body {
   text-align: center;
 }
 
-/* Style the back side */
 .flip-card-back {
   background-color: dodgerblue;
   color: white;
@@ -88,7 +91,7 @@ body {
 }
 
 .card-navigation button {
-  padding: 10px 20px;
+  padding: 10px 30px;
   font-size: 16px;
   border: 2px solid #007bff;
   background-color: #007bff;
@@ -96,9 +99,94 @@ body {
   border-radius: 5px;
   cursor: pointer;
   transition: all 0.3s ease;
+  margin: 0 5px;
+  text-transform: uppercase;
 }
 
 .card-navigation button:hover {
   background-color: #0056b3;
   border-color: #0056b3;
+}
+
+.card-navigation button:disabled {
+  background-color: #cccccc;
+  border-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Guess Form Styling */
+form {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  margin: 30px auto;
+}
+
+form label {
+  display: block;
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.input-group input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  box-sizing: border-box;
+  color: #333;
+  background: white;
+}
+
+.input-group button[type="submit"] {
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #e373d8, #ff69b4);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(227, 115, 216, 0.4);
+}
+
+/* Feedback Styling */
+form p {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.feedback-correct {
+  background: linear-gradient(45deg, #4CAF50, #8BC34A);
+  color: white;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.feedback-incorrect {
+  background: linear-gradient(45deg, #f44336, #FF5722);
+  color: white;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
 }

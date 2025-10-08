@@ -6,57 +6,89 @@ const App = () => {
   const cardPairs = [
     {
       question: "Who is Cloe based on?",
-      answer: "Cloe is based on the actress Briteny Spears."
+      answer: "Briteny Spears"
     },
     {
       question: "What year were the Bratz dolls first released?",
-      answer: "Bratz dolls were first released in 2001."
+      answer: "2001"
     },
     {
       question: "Who created the Bratz doll line?",
-      answer: "Carter Bryant created the Bratz doll line while working at Mattel."
+      answer: "Carter Bryant"
     },
     {
       question: "What does 'Bratz' stand for?",
-      answer: "Bratz stands for 'Bratty' - representing confident, independent girls with attitude."
+      answer: "'Bratty' - representing confident, independent girls with attitude"
     },
     {
       question: "Name the four original Bratz girls.",
-      answer: "The four original Bratz girls are Yasmin, Cloe, Jade, and Sasha."
+      answer: "Yasmin, Cloe, Jade, and Sasha"
     }
   ];
 
   const [isFlipped, setIsFlipped] = useState(false);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
+  const [userGuess, setUserGuess] = useState("");
+  const [feedback, setFeedback] = useState("");
 
   const handleCardClick = () => {
     setIsFlipped(!isFlipped);
   };
 
-  const getRandomCardIndex = () => {
-    return Math.floor(Math.random() * cardPairs.length);
-  };
+  // const getRandomCardIndex = () => {
+  //   return Math.floor(Math.random() * cardPairs.length);
+  // };
 
   const handleNextCard = () => {
     setIsFlipped(false); // Reset flip state
     setCurrentCardIndex(currentCardIndex + 1);
+    setUserGuess("");
+    setFeedback("");
   };
 
   const handleBackCard = () => {
     setIsFlipped(false); // Reset flip state
     setCurrentCardIndex(currentCardIndex - 1);
+    setUserGuess("");
+    setFeedback("");
   };
 
   const currentCard = cardPairs[currentCardIndex];
 
+  const handleGuess = (event) => {
+    setUserGuess(event.target.value);
+  }
+
+  const handleFeedback = (event) => {
+    event.preventDefault(); // prevent pg refresh 
+    // compare guess to answer
+    if (userGuess.toLowerCase() === currentCard.answer.toLowerCase()) {
+      setFeedback("Correct!");
+    } else {
+      setFeedback("Incorrect. Try again!");
+    }
+  }
+
   return (
     <div className="App">
       <h1>Bratz Girls Quiz!</h1>
-      <p>Test your knowledge about the Bratz Girls! Flip card to reveal answer.</p>
-      <p>Number of flashcards: {cardPairs.length}</p>
-      <p>currentCardIndex: {currentCardIndex}</p>
+      <p>Test your knowledge about the Bratz Girls! 
+        Submit your guess and flip card to reveal answer.</p>
+      <p>Card {currentCardIndex + 1} of {cardPairs.length}</p>
 
-
+      
+      <form onSubmit={handleFeedback}>
+        <label htmlFor="userAnswer">Your Answer:</label>
+        <div className="input-group">
+          <input type="text" id="userAnswer" value={userGuess} onChange={handleGuess} />
+          <button type="submit">Submit</button>
+        </div>
+        {feedback && (
+          <p className={feedback.includes("Correct") ? "feedback-correct" : "feedback-incorrect"}>
+            {feedback}
+          </p>
+        )}
+      </form>
 
       <div className="flip-card" onClick={handleCardClick}>
         <div className={`flip-card-inner ${isFlipped ? 'flipped' : ''}`}>
@@ -71,24 +103,17 @@ const App = () => {
       </div>
 
       <div className="card-navigation">
-        <button onClick={handleNextCard} disabled={currentCardIndex + 1 >= cardPairs.length}>
+        <button onClick={handleBackCard} disabled={currentCardIndex === 0}>
+          Back
+        </button>
+        <button onClick={handleNextCard} disabled={currentCardIndex === cardPairs.length - 1}>
           Next
         </button>
       </div>
-      <div className="card-navigation">
-        <button onClick={handleBackCard} disabled={currentCardIndex - 1 <= 0}>
-          Back
-        </button>
-      </div>
-    
-
-
-
 
     </div>
   )
 
 }
 
-export default App
-
+export default App;
